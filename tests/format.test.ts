@@ -15,14 +15,7 @@ const cases: { formatter: FormatterName; expectedCommand: string[] }[] = [
   },
   {
     formatter: "biome",
-    expectedCommand: [
-      "npx",
-      "@biomejs/biome",
-      "format",
-      "--write",
-      "--no-errors-on-unmatched",
-      "file.ts",
-    ],
+    expectedCommand: ["npx", "biome", "format", "--write", "--no-errors-on-unmatched", "file.ts"],
   },
   {
     formatter: "oxfmt",
