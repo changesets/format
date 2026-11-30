@@ -75,7 +75,7 @@ const biome: Formatter = {
     const pm = await ctx.getPackageManager();
     await packageManagerExecute(
       pm,
-      ["@biomejs/biome", "format", "--write", "--no-errors-on-unmatched", ...files],
+      ["biome", "format", "--write", "--no-errors-on-unmatched", ...files],
       ctx.cwd,
     );
   },
