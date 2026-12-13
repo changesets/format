@@ -48,3 +48,25 @@ test.for(cases)("executes the correct command for $formatter", async (c) => {
     throwOnError: true,
   });
 });
+
+test("passes extra arguments before the patterns", async () => {
+  mocks.exec.mockClear();
+  await using fixture = await createFixture();
+  await format(["file.ts"], {
+    cwd: fixture.path,
+    formatter: "oxfmt",
+    extraArgs: ["--ignore-path", ".gitignore"],
+  });
+  expect(mocks.exec).toHaveBeenCalledWith(
+    "npx",
+    [
+      "oxfmt",
+      "--write",
+      "--no-error-on-unmatched-pattern",
+      "--ignore-path",
+      ".gitignore",
+      "file.ts",
+    ],
+    { nodeOptions: { cwd: fixture.path }, throwOnError: true },
+  );
+});
