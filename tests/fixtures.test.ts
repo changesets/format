@@ -1,7 +1,6 @@
 import cp from "node:child_process";
 import dns from "node:dns/promises";
 import fs from "node:fs";
-import fsp from "node:fs/promises";
 import path from "node:path";
 import { createFixture } from "fs-fixture";
 import { expect, test } from "vitest";
@@ -35,7 +34,7 @@ test.for(cases)("detect and format %s fixture", { timeout: 10000 }, async (name,
     templateFilter: (source) => path.basename(source) !== "node_modules",
   });
   if (fs.existsSync(fixtureNodeModules)) {
-    await fsp.symlink(
+    fs.symlinkSync(
       fixtureNodeModules,
       path.join(fixture.path, "node_modules"),
       process.platform === "win32" ? "junction" : "dir",
