@@ -1,5 +1,6 @@
 import cp from "node:child_process";
 import dns from "node:dns/promises";
+import fs from "node:fs";
 import path from "node:path";
 import { createFixture } from "fs-fixture";
 import { expect, test } from "vitest";
@@ -25,7 +26,20 @@ test.for(cases)("detect and format %s fixture", { timeout: 10000 }, async (name,
   }
 
   const fixtureTemplateDir = path.join(import.meta.dirname, "fixtures", name);
-  await using fixture = await createFixture(fixtureTemplateDir);
+  const fixtureNodeModules = path.join(fixtureTemplateDir, "node_modules");
+  await using fixture = await createFixture(fixtureTemplateDir, {
+    // Copy the fixture's config files only. Copying its pnpm-managed node_modules moves
+    // shims/symlinks whose absolute paths and layout are tied to the workspace, which breaks
+    // local formatter resolution on Windows.
+    templateFilter: (source) => path.basename(source) !== "node_modules",
+  });
+  if (fs.existsSync(fixtureNodeModules)) {
+    fs.symlinkSync(
+      fixtureNodeModules,
+      path.join(fixture.path, "node_modules"),
+      process.platform === "win32" ? "junction" : "dir",
+    );
+  }
   await fixture.writeFile("file.ts", "let x=1;");
 
   const detectResult = await detect({ cwd: fixture.path });

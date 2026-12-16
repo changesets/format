@@ -25,6 +25,12 @@ export interface FormatOptions {
    * `package-manager-detector` to detect the package manager.
    */
   packageManager?: Agent;
+  /**
+   * Extra arguments passed to the formatter's command, before the patterns. A project that opts
+   * out of the formatter's default ignore file needs this: oxfmt reads `.gitignore` **and**
+   * `.prettierignore` unless told otherwise, while a monorepo often means `.gitignore` only.
+   */
+  extraArgs?: string[];
 }
 
 /**
@@ -44,6 +50,7 @@ export async function format(patterns: string[], options: FormatOptions = {}): P
   const formatter = formatters[formatterName];
   const ctx: FormatterFormatContext = {
     cwd: options.cwd ? path.resolve(options.cwd) : process.cwd(),
+    extraArgs: options.extraArgs,
     async getPackageManager() {
       if (options.packageManager) return options.packageManager;
       const detected = await detectPackageManager({ cwd: options.cwd, stopDir: options.stopDir });

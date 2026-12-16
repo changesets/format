@@ -10,6 +10,10 @@ export interface ConfigFileWithKey {
 
 export interface FormatterFormatContext {
   cwd: string;
+  /**
+   * Extra arguments to pass to the formatter, before the file patterns.
+   */
+  extraArgs?: string[];
   getPackageManager(): Promise<Agent>;
 }
 
@@ -60,7 +64,13 @@ const prettier: Formatter = {
     const pm = await ctx.getPackageManager();
     await packageManagerExecute(
       pm,
-      ["prettier", "--write", "--no-error-on-unmatched-pattern", ...files],
+      [
+        "prettier",
+        "--write",
+        "--no-error-on-unmatched-pattern",
+        ...(ctx.extraArgs ?? []),
+        ...files,
+      ],
       ctx.cwd,
     );
   },
@@ -75,7 +85,14 @@ const biome: Formatter = {
     const pm = await ctx.getPackageManager();
     await packageManagerExecute(
       pm,
-      ["@biomejs/biome", "format", "--write", "--no-errors-on-unmatched", ...files],
+      [
+        "@biomejs/biome",
+        "format",
+        "--write",
+        "--no-errors-on-unmatched",
+        ...(ctx.extraArgs ?? []),
+        ...files,
+      ],
       ctx.cwd,
     );
   },
@@ -90,7 +107,7 @@ const oxfmt: Formatter = {
     const pm = await ctx.getPackageManager();
     await packageManagerExecute(
       pm,
-      ["oxfmt", "--write", "--no-error-on-unmatched-pattern", ...files],
+      ["oxfmt", "--write", "--no-error-on-unmatched-pattern", ...(ctx.extraArgs ?? []), ...files],
       ctx.cwd,
     );
   },
@@ -101,7 +118,11 @@ const deno: Formatter = {
   // https://docs.deno.com/runtime/reference/cli/fmt/#configuring-the-formatter
   configFiles: ["deno.json", "deno.jsonc"],
   async format(files, ctx) {
-    await spawnProcess("deno", ["fmt", "--permit-no-files", ...files], ctx.cwd);
+    await spawnProcess(
+      "deno",
+      ["fmt", "--permit-no-files", ...(ctx.extraArgs ?? []), ...files],
+      ctx.cwd,
+    );
   },
 };
 
@@ -114,7 +135,11 @@ const dprint: Formatter = {
     // NOTE: dprint could be installed in many ways globally, but for all the tools here, we assume
     // that they're installed locally in node_modules for now.
     const pm = await ctx.getPackageManager();
-    await packageManagerExecute(pm, ["dprint", "fmt", "--allow-no-files", ...files], ctx.cwd);
+    await packageManagerExecute(
+      pm,
+      ["dprint", "fmt", "--allow-no-files", ...(ctx.extraArgs ?? []), ...files],
+      ctx.cwd,
+    );
   },
 };
 
