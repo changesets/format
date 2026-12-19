@@ -9,6 +9,7 @@ export const defaultDetectOrder: readonly FormatterName[] = Object.freeze([
   "oxfmt",
   "biome",
   "prettier",
+  "vite-plus",
 ]);
 
 export interface DetectOptions {

@@ -46,6 +46,11 @@ const cases: { name: string; files: FileTree; expected: string }[] = [
     expected: "biome",
   },
   { name: "node_modules", files: { "node_modules/oxfmt/package.json": "" }, expected: "oxfmt" },
+  {
+    name: "node_modules",
+    files: { "node_modules/vite-plus/package.json": "" },
+    expected: "vite-plus",
+  },
 ];
 
 for (const c of cases) {
