@@ -36,6 +36,10 @@ const cases: { formatter: FormatterName; expectedCommand: string[] }[] = [
     formatter: "dprint",
     expectedCommand: ["npx", "dprint", "fmt", "--allow-no-files", "file.ts"],
   },
+  {
+    formatter: "vite-plus",
+    expectedCommand: ["npx", "vp", "fmt", "--write", "file.ts"],
+  },
 ];
 
 test.for(cases)("executes the correct command for $formatter", async (c) => {

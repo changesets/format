@@ -1,7 +1,7 @@
 import type { Agent } from "package-manager-detector";
 import { packageManagerExecute, spawnProcess } from "./utils.ts";
 
-export type FormatterName = "prettier" | "biome" | "oxfmt" | "deno" | "dprint";
+export type FormatterName = "prettier" | "biome" | "oxfmt" | "deno" | "dprint" | "vite-plus";
 
 export interface ConfigFileWithKey {
   file: string;
@@ -118,10 +118,24 @@ const dprint: Formatter = {
   },
 };
 
+const vitePlus: Formatter = {
+  name: "vite-plus",
+  packageName: "vite-plus",
+  // https://viteplus.dev/guide/fmt#configuration
+  // Detected via the `vite-plus` package in node_modules (vite.config.ts is too generic on its
+  // own, since plain Vite uses the same file without the `fmt` block).
+  configFiles: [],
+  async format(files, ctx) {
+    const pm = await ctx.getPackageManager();
+    await packageManagerExecute(pm, ["vp", "fmt", "--write", ...files], ctx.cwd);
+  },
+};
+
 export const formatters: Record<FormatterName, Formatter> = {
   prettier,
   biome,
   oxfmt,
   deno,
   dprint,
+  "vite-plus": vitePlus,
 };

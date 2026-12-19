@@ -13,7 +13,15 @@ function canRunDeno() {
   });
 }
 
-const cases: FormatterName[] = ["biome", "deno", "dprint", "oxfmt", "prettier"];
+function canRunVitePlus() {
+  return new Promise<boolean>((resolve) => {
+    const proc = cp.spawn("vp", ["--version"]);
+    proc.on("error", () => resolve(false));
+    proc.on("exit", (code) => resolve(code === 0));
+  });
+}
+
+const cases: FormatterName[] = ["biome", "deno", "dprint", "oxfmt", "prettier", "vite-plus"];
 
 test.for(cases)("detect and format %s fixture", { timeout: 10000 }, async (name, ctx) => {
   // Optionally skip some tests locally if the formatter isn't properly installed,
@@ -21,6 +29,9 @@ test.for(cases)("detect and format %s fixture", { timeout: 10000 }, async (name,
   if (!process.env.CI) {
     if (name === "deno" && !(await canRunDeno())) {
       ctx.skip("deno is not installed");
+    }
+    if (name === "vite-plus" && !(await canRunVitePlus())) {
+      ctx.skip("vite-plus is not installed");
     }
   }
 
