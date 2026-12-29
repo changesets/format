@@ -11,13 +11,23 @@ vi.mock(import("tinyexec"), () => ({ exec: mocks.exec }));
 const cases: { formatter: FormatterName; expectedCommand: string[] }[] = [
   {
     formatter: "prettier",
-    expectedCommand: ["npx", "prettier", "--write", "--no-error-on-unmatched-pattern", "file.ts"],
+    expectedCommand: [
+      "npx",
+      "--no",
+      "--",
+      "prettier",
+      "--write",
+      "--no-error-on-unmatched-pattern",
+      "file.ts",
+    ],
   },
   {
     formatter: "biome",
     expectedCommand: [
       "npx",
-      "@biomejs/biome",
+      "--no",
+      "--",
+      "biome",
       "format",
       "--write",
       "--no-errors-on-unmatched",
@@ -26,7 +36,15 @@ const cases: { formatter: FormatterName; expectedCommand: string[] }[] = [
   },
   {
     formatter: "oxfmt",
-    expectedCommand: ["npx", "oxfmt", "--write", "--no-error-on-unmatched-pattern", "file.ts"],
+    expectedCommand: [
+      "npx",
+      "--no",
+      "--",
+      "oxfmt",
+      "--write",
+      "--no-error-on-unmatched-pattern",
+      "file.ts",
+    ],
   },
   {
     formatter: "deno",
@@ -34,7 +52,7 @@ const cases: { formatter: FormatterName; expectedCommand: string[] }[] = [
   },
   {
     formatter: "dprint",
-    expectedCommand: ["npx", "dprint", "fmt", "--allow-no-files", "file.ts"],
+    expectedCommand: ["npx", "--no", "--", "dprint", "fmt", "--allow-no-files", "file.ts"],
   },
 ];
 

@@ -32,7 +32,10 @@ export async function packageManagerExecute(
   args: string[],
   cwd: string,
 ): Promise<void> {
-  const cmd = resolveCommand(packageManager, "execute-local", args) ?? { command: "npx", args };
+  const cmd = resolveCommand(packageManager, "execute-local", args) ?? {
+    command: "npx",
+    args: ["--no", "--", ...args],
+  };
   return await spawnProcess(cmd.command, cmd.args, cwd);
 }
 

@@ -26,5 +26,7 @@ minimumReleaseAgeExclude:
   - "@changesets/should-skip-package@1.0.0"
   - "@changesets/types@7.0.0"
   - "@changesets/write@1.0.0"
+  # TODO: temporary, remove before merging (1.11.0 passes minimumReleaseAge on 2027-01-05)
+  - "package-manager-detector@1.11.0"
 shellEmulator: true
 trustPolicy: no-downgrade
