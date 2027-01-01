@@ -30,13 +30,13 @@
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",
-    "@changesets/cli": "^3.0.3",
-    "@types/node": "^26.6.2",
-    "fs-fixture": "^2.16.0",
-    "oxfmt": "^0.70.0",
-    "tsdown": "^0.23.0",
-    "typescript": "~7.0.2",
-    "vitest": "^5.0.1"
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^26.6.12",
+    "fs-fixture": "^2.16.2",
+    "oxfmt": "^0.84.0",
+    "tsdown": "^0.23.12",
+    "typescript": "~7.1.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": "^22.11 || ^24 || >=26"
